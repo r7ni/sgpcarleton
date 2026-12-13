@@ -1,0 +1,315 @@
+:root {
+  --bg: #faf9f5;
+  --text: #24231f;
+  --muted: #55534b;
+  --accent: #254a68;
+  --accent-hover: #142f47;
+  --line: #d6d2c7;
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding-top: env(safe-area-inset-top);
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.65 Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  display: block;
+}
+
+.brand-logo {
+  display: block;
+  width: clamp(7.5rem, 18vw, 9.5rem);
+  height: auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.links a:hover,
+.links a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+main {
+  flex: 1 0 auto;
+  padding-block: clamp(2.75rem, 7vw, 5rem);
+}
+
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  max-width: 42rem;
+  margin: 0 0 1rem;
+  font: 400 clamp(2.25rem, 6vw, 3.5rem)/1.1 Georgia, "Times New Roman", serif;
+  text-wrap: balance;
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font: 400 1.625rem/1.2 Georgia, "Times New Roman", serif;
+}
+
+p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+.page-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.notice-panel {
+  padding: clamp(12px, 3vw, 1.5rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 0.5rem;
+}
+
+@media (width > 48em) {
+  .page-columns {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+.vision {
+  max-width: 42rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.vision p + p,
+.expectations p + p {
+  margin-top: 1rem;
+}
+
+.vision .vision-signature {
+  margin-top: 1.5rem;
+  font-style: italic;
+}
+
+.about-contact {
+  margin-top: 1.5rem;
+}
+
+.section-label {
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.event-summary {
+  font-weight: 700;
+}
+
+.featured-event .event-summary {
+  margin-top: 1rem;
+}
+
+.event-status {
+  color: var(--muted);
+}
+
+.event-time {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.intro {
+  max-width: 55ch;
+  font-size: clamp(1.0625rem, 2vw, 1.1875rem);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
+.registration-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.registration-link:hover {
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.featured-event .registration-link {
+  margin-top: 1rem;
+}
+
+.event-details {
+  container-type: inline-size;
+  max-width: 34rem;
+  margin: 1rem 0 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.event-details > div {
+  display: grid;
+  grid-template-columns: minmax(min(6.5rem, 45%), 1fr) minmax(0, 2fr);
+  gap: 1rem;
+  padding-block: 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 26rem) {
+  .event-details > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+
+.event-details > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.event-details dt {
+  font-weight: 700;
+}
+
+.event-details dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.event-details dd p + p {
+  margin-top: 0.5rem;
+}
+
+footer {
+  padding-block: 1rem max(1rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+@media (max-width: 30rem) {
+  .site-nav {
+    gap: 0.25rem 0.75rem;
+    padding-block: 0.5rem;
+  }
+
+  .brand-logo {
+    width: 6rem;
+  }
+
+  .links {
+    gap: 0.25rem 0.75rem;
+  }
+
+  .home-page {
+    padding-top: 2rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .links a {
+    min-width: 2.75rem;
+    justify-content: center;
+  }
+
+  .text-link,
+  .event-title-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .text-link {
+    margin-top: 0.75rem;
+  }
+}

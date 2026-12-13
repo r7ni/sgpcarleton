@@ -1,2 +1,0 @@
-# sgpcarleton
-sgpcarleton website
